@@ -30,12 +30,11 @@ contracts/
 
 ```
 == Logs ==
-  DiamondCutFacet deployed at: 0x85db9b319B383C96C1c25beb2793c842583fDf26
-  DiamondLoupeFacet deployed at: 0x8750a41Bb4DBE270D01846a494871C6930440e11
-  ERC20Facet deployed at: 0xf6924C87c54D10375DcD115EcD0101D1dF2173BC
-  Diamond deployed at: 0xF65E0B6889bC5d8f8785623a2e43582774590BdE
-  All facets initialized in diamond
-  Diamond contract deployed at: 0xF65E0B6889bC5d8f8785623a2e43582774590BdE
+
+  DiamondCutFacet deployed at: 0x3352cdf51a34737f9a752c9De4154FB1F2c4cF86
+  DiamondLoupeFacet deployed at: 0xB943fcA29D1Ec540f20D0FdBb784287C778eC428B0
+  ERC20Facet deployed at: 0xc76CB44c94C76B8866264f0262a4feA8AEdAd192
+  Diamond deployed at: 0x7DC8E1c12990D90940de476f333CD5bb40bCE9
   Deployer address: 0x8Bef3cBF0F8C1f597CE441C7eE9De72DD0A4145b
 ```
 
@@ -45,14 +44,6 @@ contracts/
 - **Estimated gas price**: `0.000000507 gwei`
 - **Estimated gas used**: `9762569`
 - **Estimated cost**: `0.000000004949622483 ETH`
-
-### Deployment Success
-
-- **DiamondCutFacet**  → [0x85db9b319B383C96C1c25beb2793c842583fDf26](https://sepolia-blockscout.lisk.com/address/0x85db9b319B383C96C1c25beb2793c842583fDf26)
-- **DiamondLoupeFacet** → [0x8750a41Bb4DBE270D01846a494871C6930440e11](https://sepolia-blockscout.lisk.com/address/0x8750a41Bb4DBE270D01846a494871C6930440e11)
-- **ERC20Facet** → [0xf6924C87c54D10375DcD115EcD0101D1dF2173BC](https://sepolia-blockscout.lisk.com/address/0xf6924C87c54D10375DcD115EcD0101D1dF2173BC)
-- **Diamond** → [0xF65E0B6889bC5d8f8785623a2e43582774590BdE](https://sepolia-blockscout.lisk.com/address/0xF65E0B6889bC5d8f8785623a2e43582774590BdE)
-
 
 ---
 
