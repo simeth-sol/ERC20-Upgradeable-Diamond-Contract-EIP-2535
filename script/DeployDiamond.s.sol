@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.19;
+pragma solidity ^0.8.0;
 
-import "forge-std/Script.sol";
+import {Script, console} from "forge-std/Script.sol";
 // IERC20 is already imported via IERC20Facet interface
-import "../src/Diamond.sol";
-import "../src/facets/DiamondCutFacet.sol";
-import "../src/facets/DiamondLoupeFacet.sol";
-import "../src/facets/ERC20Facet.sol";
-import "../src/interfaces/IDiamondCut.sol";
-import "../src/interfaces/IDiamondLoupe.sol";
-import "../src/interfaces/IERC165.sol";
+import {Diamond} from "../src/Diamond.sol";
+import {DiamondCutFacet} from "../src/facets/DiamondCutFacet.sol";
+import {DiamondLoupeFacet} from "../src/facets/DiamondLoupeFacet.sol";
+import {ERC20Facet} from "../src/facets/ERC20Facet.sol";
+import {IDiamondCut} from "../src/interfaces/IDiamondCut.sol";
+import {IDiamondLoupe} from "../src/interfaces/IDiamondLoupe.sol";
+import {IERC165} from "../src/interfaces/IERC165.sol";
 
 /**
  * @title Deploy Diamond Script
@@ -42,9 +42,20 @@ contract DeployDiamond is Script {
             address(erc20Facet)
         );
 
-        console.log("All facets initialized in diamond");
-        console.log("Diamond contract deployed at:", address(diamond));
-        console.log("Deployer address:", msg.sender);
+        console.log("All facets linked to the diamond.");
+
+        // STEP 4: Initialize the ERC20 Token State 
+        console.log("Initializing ERC20 token state...");
+        
+        // Create an interface of the ERC20Facet attached to the diamond's address
+        ERC20Facet token = ERC20Facet(address(diamond));
+        
+    // Call the init function with your desired token details
+    token.initErc20("CISCOMONEY", "CIOM", 18);
+
+        console.log("ERC20 token name set to:", token.name());
+        console.log("ERC20 token symbol set to:", token.symbol());
+        console.log("--- Deployment Complete ---");
 
         // Stop broadcasting
         vm.stopBroadcast();
@@ -69,7 +80,7 @@ contract DeployDiamond is Script {
     }
 
     /// @notice Get function selectors for ERC20Facet
-    function getERC20Selectors() internal pure returns (bytes4[] memory) {
+    function getErc20Selectors() internal pure returns (bytes4[] memory) {
         bytes4[] memory selectors = new bytes4[](12);
         selectors[0] = bytes4(keccak256("name()"));
         selectors[1] = bytes4(keccak256("symbol()"));
@@ -80,9 +91,9 @@ contract DeployDiamond is Script {
         selectors[6] = bytes4(keccak256("approve(address,uint256)"));
         selectors[7] = bytes4(keccak256("transfer(address,uint256)"));
         selectors[8] = bytes4(keccak256("transferFrom(address,address,uint256)"));
-    selectors[9] = bytes4(keccak256("mint(address,uint256)"));
-    selectors[10] = bytes4(keccak256("mintToSelf(uint256)"));
-    selectors[11] = bytes4(keccak256("batchMint(address[],uint256[])") );
+    // selectors[9] = bytes4(keccak256("mint(address,uint256)"));
+    // selectors[10] = bytes4(keccak256("mintToSelf(uint256)"));
+    // selectors[11] = bytes4(keccak256("batchMint(address[],uint256[])") );
         return selectors;
     }
 }

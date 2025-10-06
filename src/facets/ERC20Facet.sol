@@ -1,11 +1,23 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "../libraries/LibERC20Storage.sol";
-import "../interfaces/IERC20.sol";
+import {Erc20Storage} from "../libraries/LibERC20Storage.sol";
+import {IERC20} from "../interfaces/IERC20.sol";
 
 contract ERC20Facet is IERC20 {
-    ERC20Storage internal token;
+    Erc20Storage internal token;
+
+    /// @notice Initializes the ERC20 token state. Callable once.
+    function initErc20(
+        string memory _name,
+        string memory _symbol,
+        uint8 _decimals
+    ) public {
+        require(bytes(token._name).length == 0, "ERC20Facet: Already initialized");
+        token._name = _name;
+        token._symbol = _symbol;
+        token._decimals = _decimals;
+    }
 
     function name() public view returns (string memory) {
         return token._name;
@@ -16,7 +28,7 @@ contract ERC20Facet is IERC20 {
     }
 
     function decimals() public view returns (uint8) {
-        return token._decimal;
+        return token._decimals;
     }
 
     function totalSupply() public view override returns (uint256) {
